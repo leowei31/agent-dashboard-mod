@@ -20,13 +20,56 @@ There are no stop or message controls yet.
 
 ## Install
 
+You need a recent Claude Code.
+This version was tested on 2.1.330 and 2.1.332.
+Check yours with `claude --version`.
+
+From a shell:
+
+```
+claude plugin install agent-dashboard --marketplace leowei31/agent-dashboard-mod
+```
+
+Or at the prompt of a terminal session:
+
 ```
 /plugin install agent-dashboard --marketplace leowei31/agent-dashboard-mod
 ```
 
+Or in the desktop app, click + next to the prompt box, then Plugins, then Add marketplace with `leowei31/agent-dashboard-mod`, then Add plugin.
+
 Then start a new session.
+The terminal and the desktop app share installed mods, so you install once per computer.
+
 The pane opens at session start.
 Run `/subagents` to open it again.
+
+An old Claude Code has no `claude plugin` command and reads those words as a prompt.
+If that happens, update Claude Code first.
+For an npm install, run `npm install -g @anthropic-ai/claude-code@latest`.
+
+## Update
+
+From a shell, run both commands:
+
+```
+claude plugin marketplace update agent-dashboard-mod
+claude plugin update agent-dashboard@agent-dashboard-mod
+```
+
+Then start a new session.
+
+The first command fetches the latest list of versions.
+Without it, the second can say you are up to date when you are not.
+Run them in a shell even if you use the desktop app.
+
+`claude plugin list` shows the version you have.
+`claude plugin uninstall agent-dashboard@agent-dashboard-mod` removes the mod.
+
+### Coming from 0.1
+
+The command is now `/subagents`.
+It was `/dashboard`, a name Claude Code reserves.
 
 ## What the bars mean
 
@@ -40,9 +83,19 @@ It uses the token counts of the agent's latest model request against the context
 - The elapsed time of a running agent updates when something else redraws the pane, such as a tool call, not on a timer.
 - A sub-agent started by a workflow outside the normal Agent tool may not report its details.
 - The context window size is your session's model window, so a sub-agent on a different model can show a slightly wrong percentage.
-- It needs a Claude Code build that supports mods.
 
 ## Development
 
-Run `claude plugin test ./agent-dashboard` to run the tests.
-Run `claude plugin validate ./agent-dashboard` to validate the manifest.
+Run these from the top folder of the repository:
+
+- Run `claude --plugin-dir ./agent-dashboard` to try your working copy in a session.
+- Run `claude plugin test ./agent-dashboard` to run the tests.
+- Run `claude plugin validate ./agent-dashboard` to validate the manifest and the hooks module.
+
+Raise `version` in `agent-dashboard/.claude-plugin/plugin.json` with every change to the mod.
+Claude Code compares versions, so people who already have that version do not get the change.
+
+## License
+
+MIT.
+See [LICENSE](LICENSE).

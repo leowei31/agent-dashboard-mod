@@ -26,7 +26,7 @@ There are no stop or message controls yet.
 
 Then start a new session.
 The pane opens at session start.
-Run `/dashboard` to open it again.
+Run `/subagents` to open it again.
 
 ## What the bars mean
 

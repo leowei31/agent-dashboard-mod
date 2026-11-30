@@ -57,7 +57,7 @@ const DOTS = { running: '●', done: '✓', failed: '✗', stopped: '■' } as c
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
-      name: 'dashboard',
+      name: 'subagents',
       description: 'Open the live sub-agent dashboard pane',
     })
     void $.ui.open({ id: PANE, title: 'Sub-agents' })
@@ -65,7 +65,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'dashboard' }, async $ => {
+  on('command.run', { command: 'subagents' }, async $ => {
     await $.ui.open({ id: PANE, title: 'Sub-agents' })
 
     return { text: 'Sub-agent dashboard opened.' }
